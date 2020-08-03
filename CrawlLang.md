@@ -151,7 +151,9 @@ FOREACH_CLICK ‘div.gallery > img.thumb’ DO {
 FOREACH_CLICK has context control. Upon entering the command, FOREACH_CLICK duplicates the current (original context). On this duplicate context it gathers elements to be clicked. At the start of each iteration a new duplicate context is opened, and the command block is run in it. At the end of an iteration the context is closed. This process continues until all the elements have been clicked on and the command block executed.
 
 Upon the completion of all iterations the FOREACH_CLICK context is closed. The current context is switched to the original calling context. 
-[FOREACH_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/foreach_click.png)
+
+![FOREACH_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/foreach_click.png)
+
 It is important to take note that FOREACH_CLICK is not always a good choice for iterating over elements. FOREACH_CLICK can break if the selected elements are changed during the command’s execution, because there is no such element to click anymore. If one expects the scraped page to be continuously changed it is advised that a FOREACH_HREF command is used (2.4.2).
 
 ### 2.4.2	FOREACH_HREF
@@ -167,6 +169,7 @@ FOREACH_HREF ‘div.items-list > a’ DO {
 }
 ```
 FOREACH_HREF has context control. It uses context duplication to start the href extraction and duplicates the context for each iteration of the command block.
+
 ![FOREACH_href](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/foreach_href.png)
  
 ### 2.4.3	WHILE_CLICK
@@ -183,6 +186,7 @@ WHILE_CLICK ‘a#next’ DO {
 WHILE_CLICK was designed to traverse paged website content. One can notice that such a task is more adequately performed by a do-while styled command (2.4.4), WHILE_CLICK is here to be used in special cases or as a replacement for FOREACH_CLICK.
 
 WHILE_CLICK has context control.
+
 ![WHILE_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/while_click.png)
  
 ### 2.4.4	DO .. WHILE_CLICK
@@ -197,7 +201,9 @@ DO {
 	/* command block */
 } WHILE_CLICK ‘a#next-page’;
 ```
+
 ![DO..WHILE_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/dowhile_click.png)
+
 ### 2.4.5	GOTO_SRC
 GOTO_SRC is used to visit a URL from an element’s SRC attribute and execute the underlying block of code. GOTO_SRC is used as follows:
 ```
