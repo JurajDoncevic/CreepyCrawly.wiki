@@ -13,3 +13,14 @@ A script needs to be defined by a set of rules – a language. In the case of Cr
 The first website showed a requirement for commands to extract text and images, but also to repeat those actions iteratively for each click on an element – this led to the development of EXTRACT_IMAGE, EXTRACT_TEXT and FOREACH_CLICK commands. A second website showed a requirement for traversing paging – this led to the development of DO_WHILE_CLICK and WHILE_CLICK commands. Another website showed there are pitfalls of the FOREACH_CLICK command, so a FOREACH_HREF command was developed.
 
 In that way CrawlLang was being developed – unlucky website by unlucky website. As it will be shown in the continuation of this document, CrawlLang can already be used to scrape a lot of websites. This doesn’t mean that CrawlLang won’t be developed further to fix bugs and add functionalities – on the contrary: there are long ways to go yet.
+
+# Command reference
+CrawlLang doesn’t support variables yet – but it might in the future.
+
+CrawlLang is case sensitive!
+
+Commands in CrawlLang are separated into two groups: simple and complex commands. Simple commands define simple actions to be done on a web page – from awaiting an element to appear to extracting some text. Complex commands contain a block of simple commands that are executed in a certain way.
+ 
+The only thing to be on a watch for in CrawlLang is execution contexts. Actively interacting with page elements may lead to a redirect to another web page, so the rest of the script after the redirect is ran in a different web page setting. To avoid such messes in loops (and other complex commands) and enable idempotency of loop iterations, each iteration of a loop is run in a new context that starts off as a duplicate of the current context. This is also true for starting loops – a loop duplicates the current context and begins iterating over the command block.
+
+In the following chapters each complex command will be specified together with its context control behavior. Also, it will be pointed out if a command can change the current web page context.
