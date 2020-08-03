@@ -1,8 +1,5 @@
-# CreepyCrawly
-An extensible and scriptable web crawler/scraper
 
 ![CreepyCrawly Logo](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/CreppyCrawlyTranspImg.png)
-
 
 ## What is CreepyCrawly?
 CreepyCrawly is a scriptable tool for web crawling and scraping. It can be used for a variety of situations when a website needs to be scraped. Just write a script, begin crawling thorugh pages and scraping text, images, links etc.
