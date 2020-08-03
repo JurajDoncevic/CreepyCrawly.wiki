@@ -262,7 +262,7 @@ ON ROOT 'http://google.hr' DO {
     WAIT_MS 5000;
 }
 ```
-##3.3	SCRIPT 3
+## 3.3	SCRIPT 3
 ```
 Similar to script 1, extracts text data into CSV.
 ON ROOT 'http://books.toscrape.com/' DO {
