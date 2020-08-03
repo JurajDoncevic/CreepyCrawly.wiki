@@ -249,6 +249,19 @@ FOREACH_SELECT 'select#product_types' DO {
 	/* command block */
 }
 ```
+### 2.4.8 CLICK_EACH
+CLICK_EACH is used to click on all elements with given selector, without changing the context.
+CLICK_EACH is used as follows:
+```
+CLICK_EACH '<css_selector>' DO {
+	/* command block */
+}
+```
+```
+CLICK_EACH 'div.btn' DO {
+	/* command block */
+}
+```
 
 # 3	EXAMPLE SCRIPTS
 ## 3.1	SCRIPT 1
