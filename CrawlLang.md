@@ -24,3 +24,12 @@ Commands in CrawlLang are separated into two groups: simple and complex commands
 The only thing to be on a watch for in CrawlLang is execution contexts. Actively interacting with page elements may lead to a redirect to another web page, so the rest of the script after the redirect is ran in a different web page setting. To avoid such messes in loops (and other complex commands) and enable idempotency of loop iterations, each iteration of a loop is run in a new context that starts off as a duplicate of the current context. This is also true for starting loops – a loop duplicates the current context and begins iterating over the command block.
 
 In the following chapters each complex command will be specified together with its context control behavior. Also, it will be pointed out if a command can change the current web page context.
+
+## Comments
+CrawlLang supports multiline comments. A comment is added as follows:
+```
+/* this is a comment */
+/* this is
+   also a comment */
+/* WAIT_MS 5000 */
+```
