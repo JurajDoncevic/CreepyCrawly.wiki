@@ -135,6 +135,19 @@ SUBMIT ‘<css_selector>’;
 
 SUBMIT ‘input[type=”submit”]’;
 ```
+### 2.3.13 COMPOSITE EXTRACT
+The composite EXTRACT command allows the user to extract data in a CSV format. Unlike the EXTRACT_TO_CSV command, this command allows the extraction of text, scripts, images, hrefs and titles. Images are referenced in the CSV by a GUID that represents their filename.
+The composite EXTRACT command is used as follows (the indentation is stylistic):
+```
+EXTRACT (<partial_command>)(,<partial_command>)+
+```
+```
+EXTRACT TEXT '#content_inner > article > div.row > div.col-sm-6.product_main > h1',
+        TITLE,
+	TEXT '#content_inner > article > div.row > div.col-sm-6.product_main > p.price_color',
+	TEXT '#content_inner > article > div.row > div.col-sm-6.product_main > p.instock.availability' WITH REGEX r'\d+',
+	IMAGE '#product_gallery > div > div > div > img';
+```
 
 ## 2.4	COMPLEX COMMANDS
 ### 2.4.1	FOREACH_CLICK
