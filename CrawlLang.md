@@ -256,7 +256,7 @@ ON ROOT 'http://books.toscrape.com/' DO {
 This script is used to search for a term in Google.
 ```
 ON ROOT 'http://google.hr' DO {
-    INPUT 'input.gLFyf' ('swallow');
+    INPUT 'input.gLFyf' ('european swallow');
     WAIT_MS 2000;
     SUBMIT 'input.gLFyf';
     WAIT_MS 5000;
