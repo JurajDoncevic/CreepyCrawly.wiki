@@ -236,6 +236,20 @@ GOTO_CLICK has context control. It opens a duplicate context, clicks the selecte
 
 ![GOTO_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/goto_click.png)
 
+### 2.4.7 FOREACH_SELECT
+FOREACH_SELECT is used to iteratively click on all \<option> elements of a \<select> tag.
+FOREACH_SELECT is used as follows:
+```
+FOREACH_SELECT '<css_selector>' DO {
+	/* command block */
+}
+```
+```
+FOREACH_SELECT 'select#product_types' DO {
+	/* command block */
+}
+```
+
 # 3	EXAMPLE SCRIPTS
 ## 3.1	SCRIPT 1
 This script is used to scrape the books.toscrape.com website. It goes through all the pages and books on each page and extracts the book cover, title and price.
