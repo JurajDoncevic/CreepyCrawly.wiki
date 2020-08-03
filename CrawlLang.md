@@ -235,3 +235,57 @@ GOTO_CLICK ‘a.special-link’ {
 GOTO_CLICK has context control. It opens a duplicate context, clicks the selected element and runs the command block in the new context. Upon finishing the command block, the new context is closed and the current context is set to the original context.
 
 ![GOTO_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/goto_click.png)
+
+# 3	EXAMPLE SCRIPTS
+## 3.1	SCRIPT 1
+This script is used to scrape the books.toscrape.com website. It goes through all the pages and books on each page and extracts the book cover, title and price.
+```
+ON ROOT 'http://books.toscrape.com/' DO {
+    DO {
+        FOREACH_CLICK 'article.product_pod > h3 > a' DO {
+            EXTRACT_TEXT '#content_inner > article > div.row > div.col-sm-6.product_main > h1';
+            EXTRACT_TEXT '#content_inner > article > div.row > div.col-sm-6.product_main > p.price_color';
+            EXTRACT_IMAGE '#product_gallery > div > div > div > img';
+            /*comment 1234*/
+        }
+    } WHILE_CLICK 'li.next > a';
+}
+```
+
+## 3.2	SCRIPT 2
+This script is used to search for a term in Google.
+```
+ON ROOT 'http://google.hr' DO {
+    INPUT 'input.gLFyf' ('swallow');
+    WAIT_MS 2000;
+    SUBMIT 'input.gLFyf';
+    WAIT_MS 5000;
+}
+```
+##3.3	SCRIPT 3
+```
+Similar to script 1, extracts text data into CSV.
+ON ROOT 'http://books.toscrape.com/' DO {
+    DO {
+        FOREACH_CLICK 'article.product_pod > h3 > a' DO {
+            EXTRACT_TO_CSV  '#content_inner > article > div.row > div.col-sm-6.product_main > h1',
+                            '#content_inner > article > div.row > div.col-sm-6.product_main > p.price_color',
+                            '#content_inner > article > div.row > div.col-sm-6.product_main > p.instock.availability',
+                            '#content_inner > article > table > tbody > tr:nth-child(7) > td';
+            EXTRACT_IMAGE '#product_gallery > div > div > div > img';
+        }
+    } WHILE_CLICK 'li.next > a';
+}
+```
+## 3.4	SCRIPT 4
+This script tries to login to github.com. To successfully login one needs to provide valid credentials.
+```
+ON ROOT 'http://github.com/' DO {
+    CLICK 'a[href="/login"]';
+    WAIT_FOR 'body' 1000;
+    INPUT 'input#login_field' ('SomeUserName');
+    INPUT 'input#password' ('SomePass');
+    CLICK 'input[name="commit"]';
+    WAIT_MS 2000;
+}
+```
