@@ -21,6 +21,8 @@ The execution plan is also defined here. It consists of a list of commands from 
 ## Selenium execution
 Holds the complete implementation of an execution engine using Selenium. 
 
+The SeleniumExecutionDriver is just a wrapper class around the Selenium Driver.
+
 The SelenuimExecutionEngine implements the IExecutionEngine methods used in references by commands during execution (set in Language Engine).The SeleniumExecutionEngine also keeps track of current contexts and the execution stack.
 
 This can be replaced by any other execution engine, if it implements the IExecutionEngine.
