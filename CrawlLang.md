@@ -135,3 +135,90 @@ SUBMIT ‘<css_selector>’;
 
 SUBMIT ‘input[type=”submit”]’;
 ```
+
+## 2.4	COMPLEX COMMANDS
+### 2.4.1	FOREACH_CLICK
+The FOREACH_CLICK command is used to iteratively click on elements with the given CSS selector and execute the underlying command block. FOREACH_CLICK is used as follows:
+```
+FOREACH_CLICK ‘<css_selector>’ DO {
+	/* command block */
+}
+
+FOREACH_CLICK ‘div.gallery > img.thumb’ DO {
+	/* command block */
+}
+```
+FOREACH_CLICK has context control. Upon entering the command, FOREACH_CLICK duplicates the current (original context). On this duplicate context it gathers elements to be clicked. At the start of each iteration a new duplicate context is opened, and the command block is run in it. At the end of an iteration the context is closed. This process continues until all the elements have been clicked on and the command block executed.
+
+Upon the completion of all iterations the FOREACH_CLICK context is closed. The current context is switched to the original calling context. 
+ 
+It is important to take note that FOREACH_CLICK is not always a good choice for iterating over elements. FOREACH_CLICK can break if the selected elements are changed during the command’s execution, because there is no such element to click anymore. If one expects the scraped page to be continuously changed it is advised that a FOREACH_HREF command is used (2.4.2).
+
+### 2.4.2	FOREACH_HREF
+FOREACH_HREF gathers all the href attributes from elements with a given CSS selector and executes the underlying command block on the href link page. In contrast to FOREACH_CLICK (2.4.1), this command does not break if the selected elements are changed as only the href links are stored.
+FOREACH_HREF is used as follows:
+```
+FOREACH_HREF ‘<css_selector>’ DO {
+	/* command block */
+}
+
+FOREACH_HREF ‘div.items-list > a’ DO {
+	/* command block */
+}
+```
+FOREACH_HREF has context control. It uses context duplication to start the href extraction and duplicates the context for each iteration of the command block.
+ 
+### 2.4.3	WHILE_CLICK
+WHILE_CLICK is used to iteratively click on elements with the given CSS selector and execute the underlying command block. As oppose to FOREACH_CLICK (2.4.1), WHILE_CLICK does not break if it cannot find an element – instead it stops executing. WHILE_CLICK is used as follows:
+```
+WHILE_CLICK ‘<css_selector>’ DO {
+	/* command block */
+}
+
+WHILE_CLICK ‘a#next’ DO {
+	/* command block */
+}
+```
+WHILE_CLICK was designed to traverse paged website content. One can notice that such a task is more adequately performed by a do-while styled command (2.4.4), WHILE_CLICK is here to be used in special cases or as a replacement for FOREACH_CLICK.
+WHILE_CLICK has context control.
+ 
+### 2.4.4	DO .. WHILE_CLICK
+DO…WHILE_CLICK is used to iteratively click on elements with the given CSS selector and execute the underlying command block at least once. DO…WHILE_CLICK is does not break if it cannot find an element to click – instead it stops executing.
+DO…WHILE_CLICK is used as follows:
+```
+DO {
+	/* command block */
+} WHILE_CLICK ‘<css_selector>’;
+
+DO {
+	/* command block */
+} WHILE_CLICK ‘a#next-page’;
+```
+### 2.4.5	GOTO_SRC
+GOTO_SRC is used to visit a URL from an element’s SRC attribute and execute the underlying block of code. GOTO_SRC is used as follows:
+```
+GOTO_SRC ‘<css_selector>’ {
+	/* command block */
+} 
+
+GOTO_SRC ‘a.special-link’ {
+	/* command block */
+}
+```
+GOTO_SRC has context control. It opens a new context on the SRC attribute URL and runs the command block in the new context. Upon finishing the command block, the new context is closed and the current context is set to the original context.
+ 
+GOTO_SRC is best used for one-off operations that require the execution engine to enter a different (convoluted context) but when the user also requires the original context to be saved.
+
+### 2.4.6	GOTO_CLICK
+GOTO_CLICK is used to click an element with a given CSS selector and execute the underlying block of code. GOTO_CLICK is used as follows:
+```
+GOTO_CLICK ‘<css_selector>’ {
+	/* command block */
+} 
+
+GOTO_CLICK ‘a.special-link’ {
+	/* command block */
+}
+```
+GOTO_CLICK has context control. It opens a duplicate context, clicks the selected element and runs the command block in the new context. Upon finishing the command block, the new context is closed and the current context is set to the original context.
+
