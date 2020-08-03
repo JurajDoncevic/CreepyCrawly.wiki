@@ -33,3 +33,19 @@ CrawlLang supports multiline comments. A comment is added as follows:
    also a comment */
 /* WAIT_MS 5000 */
 ```
+
+## ON ROOT command
+The ON ROOT command is classified as a simple command, but because of its special meaning in a script it will be reviewed separately from other simple commands. It is also the only simple command to have a command block. 
+
+The ON ROOT command marks the beginning of a script. It is used to annotate at which URL the script starts executing.  With its execution the first execution context at the given URL  is prepared.
+```
+ON ROOT ‘<starting_url>’ DO {
+	/* the script */
+}
+```
+It is recommended that the starting URL is specified with a protocol prefix (http:// or https://), although Creepy Crawly running on Selenium defaults this to HTTP. The following is an example of ON ROOT that starts a script at Google’s homepage:
+```
+ON ROOT ‘https://www.google.com’ DO {
+	/* the script */
+}	
+```
