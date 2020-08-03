@@ -1,7 +1,7 @@
 # 1 Introduction
 CrawlLang is a scripting language for web scraping (crawling). It allows its users to succinctly define web scraping actions and gather data from websites with the Creepy Crawly tool.
 
-The idea is that if the user wants to gather data from websites, they shouldn’t be bothered with minute details of how their scraping engine or framework of choice works. Verbosity can allow greater flexibility when it comes to web scraping, but most of the times it can provide a lot of overhead work.
+The idea is that if the user wants to gather data from websites, they shouldn't be bothered with minute details of how their scraping engine or framework of choice works. Verbosity can allow greater flexibility when it comes to web scraping, but most of the times it can provide a lot of overhead work.
  Most websites follow the same simple principles of displaying data. This is mostly because of agreed-upon ergonomic design principles for web user interfaces. Most use cases can be predicted beforehand. To set a few examples: tabular data is usually displayed in a \<table> HTML tag; search refining is usually done by clicking on possible tag elements or by filtering via a dropdown list (\<select> tag); images have their sources as links to files or as base64 strings; buttons are usually clicked to start an action; textual input fields are there to receive data as strings etc.
 
  Practically, one could write a configuration file detailing what should be done on a website to scrape interesting data. This configuration file could be sent to a program that interprets it and executes the detailed steps. This program could be a bunch of if-statements awaiting agreed-upon configurations to appear in the configuration file text. This was the original idea behind Creepy Crawly – it was supposed to use a simple configuration file for setting the scrape run.
@@ -12,10 +12,10 @@ A script needs to be defined by a set of rules – a language. In the case of Cr
 
 The first website showed a requirement for commands to extract text and images, but also to repeat those actions iteratively for each click on an element – this led to the development of EXTRACT_IMAGE, EXTRACT_TEXT and FOREACH_CLICK commands. A second website showed a requirement for traversing paging – this led to the development of DO_WHILE_CLICK and WHILE_CLICK commands. Another website showed there are pitfalls of the FOREACH_CLICK command, so a FOREACH_HREF command was developed.
 
-In that way CrawlLang was being developed – unlucky website by unlucky website. As it will be shown in the continuation of this document, CrawlLang can already be used to scrape a lot of websites. This doesn’t mean that CrawlLang won’t be developed further to fix bugs and add functionalities – on the contrary: there are long ways to go yet.
+In that way CrawlLang was being developed – unlucky website by unlucky website. As it will be shown in the continuation of this document, CrawlLang can already be used to scrape a lot of websites. This doesn't mean that CrawlLang won't be developed further to fix bugs and add functionalities – on the contrary: there are long ways to go yet.
 
 # 2 Command reference
-CrawlLang doesn’t support variables yet – but it might in the future.
+CrawlLang doesn't support variables yet – but it might in the future.
 
 CrawlLang is case sensitive!
 
@@ -39,13 +39,13 @@ The ON ROOT command is classified as a simple command, but because of its specia
 
 The ON ROOT command marks the beginning of a script. It is used to annotate at which URL the script starts executing.  With its execution the first execution context at the given URL  is prepared.
 ```
-ON ROOT ‘<starting_url>’ DO {
+ON ROOT '<starting_url>' DO {
 	/* the script */
 }
 ```
-It is recommended that the starting URL is specified with a protocol prefix (http:// or https://), although Creepy Crawly running on Selenium defaults this to HTTP. The following is an example of ON ROOT that starts a script at Google’s homepage:
+It is recommended that the starting URL is specified with a protocol prefix (http:// or https://), although Creepy Crawly running on Selenium defaults this to HTTP. The following is an example of ON ROOT that starts a script at Google's homepage:
 ```
-ON ROOT ‘https://www.google.com’ DO {
+ON ROOT 'https://www.google.com' DO {
 	/* the script */
 }	
 ```
@@ -55,9 +55,9 @@ The CLICK command executes a click action on an element with the given CSS selec
 
 A CLICK command is used as follows:
 ```
-CLICK ‘<css_selector>’;
+CLICK '<css_selector>';
 
-CLICK ‘a#my-button’;
+CLICK 'a#my-button';
 ```
 ### 2.3.2	WAIT_MS
 The WAIT_MS command pauses all command execution for an amount of time given in milliseconds. The WAIT_MS command is used as follows:
@@ -69,71 +69,71 @@ WAIT_MS 5000; /* wait for 5 seconds */
 ### 2.3.3	WAIT_FOR
 The WAIT_FOR command waits for an element with a given CSS selector to appear for a given amount of time in milliseconds. WAIT_FOR pauses the script and continues execution if an element is loaded or if the allotted time has expired. The WAIT_FOR command is used as follows:
 ```
-WAIT_FOR ‘<css_selector>’ <time_in_milliseconds>;
+WAIT_FOR '<css_selector>' <time_in_milliseconds>;
 
-WAIT_FOR ‘div.content-pane’ 3200;
+WAIT_FOR 'div.content-pane' 3200;
 ```
 ### 2.3.4	EXTRACT_TITLE
-The EXTRACT_TITLE command is used to extract the current page’s title. The extracted title corresponds to the one defined in the title meta-tag. EXTRACT_TITLE is used as follows:
+The EXTRACT_TITLE command is used to extract the current page's title. The extracted title corresponds to the one defined in the title meta-tag. EXTRACT_TITLE is used as follows:
 ```
 EXTRACT_TITLE;
 ```
 ### 2.3.5	EXTRACT_TEXT
 The EXTRACT_TEXT command is used to extract text from an element with the given CSS selector. The EXTRACT_TEXT command is used as follows:
 ```
-EXTRACT_TEXT ‘<css_selector>’;
+EXTRACT_TEXT '<css_selector>';
 
-EXTRACT_TEXT ‘p#funny-joke’;
+EXTRACT_TEXT 'p#funny-joke';
 ```
 EXTRACT_TEXT also has a command extension. Adding a WITH REGEX extension allows one to filter the extracted text by a regular expression. The complete command is used as follows:
 ```
-EXTRACT_TEXT ‘<css_selector>’ WITH REGEX r‘<regex>’;
+EXTRACT_TEXT '<css_selector>' WITH REGEX r'<regex>';
 
-EXTRACT_TEXT ‘p#availability’ WITH REGEX r‘\d+’; 
+EXTRACT_TEXT 'p#availability' WITH REGEX r'\d+'; 
 ```
 ### 2.3.6	EXTRACT_SCRIPT (NOT IMPLEMENTED)
 
 ### 2.3.7	EXTRACT_TO_CSV
 The EXTRACT_TO_CSV command is used to extract text from multiple elements with given CSS selectors and represent the text as a CSV n-tuple. The command accepts multiple CSS selectors separated by a comma. The command must specify at least one element CSS selector – in this case it is the equivalent of the EXTRACT_TEXT command.  The EXTRACT_TO_CSV command is used as follows:
 ```
-EXTRACT_TO_CSV ‘<selector1>’, ‘<selector2>’, ‘<selector3>’,…;
+EXTRACT_TO_CSV '<selector1>', '<selector2>', '<selector3>',…;
 
-EXTRACT_TO_CSV ‘p.name’, ‘p.price’, ‘p.amount’, ‘p.availability’;
+EXTRACT_TO_CSV 'p.name', 'p.price', 'p.amount', 'p.availability';
 ```
 ### 2.3.8	EXTRACT_IMAGE
-The EXTRACT_IMAGE command is used to extract an image with the given CSS selector. It does not matter whether the image’s src attribute is a URL or a base64 string. The command is used as follows:
+The EXTRACT_IMAGE command is used to extract an image with the given CSS selector. It does not matter whether the image's src attribute is a URL or a base64 string. The command is used as follows:
 ```
-EXTRACT_IMAGE ‘<css_selector>’;
+EXTRACT_IMAGE '<css_selector>';
 
-EXTRACT_IMAGE ‘img.naughty-pic’;
+EXTRACT_IMAGE 'img.naughty-pic';
 ```
 ### 2.3.9	EXTRACT_ALL_IMAGES
 The EXTRACT_ALL_IMAGES command is used to extract all images on a page with the given CSS selector. The command is used as follows:
 ```
-EXTRACT_ALL_IMAGES ‘<css_selector>’;
+EXTRACT_ALL_IMAGES '<css_selector>';
 
-EXTRACT_ALL_IMAGES ‘img’; /* this extracts all images from a page */
+EXTRACT_ALL_IMAGES 'img'; /* this extracts all images from a page */
 ```
 ### 2.3.10	EXTRACT_HREF
 The EXTRACT_HREF command is used to extract the value of the href attribute of an element with given CSS selector. The command is used as follows:
 ```
-EXTRACT_HREF ‘<css_selector>’;
+EXTRACT_HREF '<css_selector>';
 
-EXTRACT_HREF ‘a.interesting-link’;
+EXTRACT_HREF 'a.interesting-link';
 ```
 ### 2.3.11	INPUT
 The INPUT command is used to input a text value into a text-editable element with a given CSS selector. The command is used as follows:
 ```
-INPUT ‘<css_selector>’ (‘<some_value>’);
+INPUT '<css_selector>' ('<some_value>');
 
-INPUT ‘input[type=”text”].username’ (‘myUsername’);
+INPUT 'input[type=”text”].username' ('myUsername');
 ```
 ### 2.3.12	SUBMIT
 The SUBMIT command is used to submit a form or initiate a form submission on a form sub-element. The command is used as follows:
 ```
-SUBMIT ‘<css_selector>’;
+SUBMIT '<css_selector>';
 
-SUBMIT ‘input[type=”submit”]’;
+SUBMIT 'input[type=”submit”]';
 ```
 ### 2.3.13 COMPOSITE EXTRACT
 The composite EXTRACT command allows the user to extract data in a CSV format. Unlike the EXTRACT_TO_CSV command, this command allows the extraction of text, scripts, images, hrefs and titles. Images are referenced in the CSV by a GUID that represents their filename.
@@ -153,11 +153,11 @@ EXTRACT TEXT '#content_inner > article > div.row > div.col-sm-6.product_main > h
 ### 2.4.1	FOREACH_CLICK
 The FOREACH_CLICK command is used to iteratively click on elements with the given CSS selector and execute the underlying command block. FOREACH_CLICK is used as follows:
 ```
-FOREACH_CLICK ‘<css_selector>’ DO {
+FOREACH_CLICK '<css_selector>' DO {
 	/* command block */
 }
 
-FOREACH_CLICK ‘div.gallery > img.thumb’ DO {
+FOREACH_CLICK 'div.gallery > img.thumb' DO {
 	/* command block */
 }
 ```
@@ -167,17 +167,17 @@ Upon the completion of all iterations the FOREACH_CLICK context is closed. The c
 
 ![FOREACH_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/foreach_click.png)
 
-It is important to take note that FOREACH_CLICK is not always a good choice for iterating over elements. FOREACH_CLICK can break if the selected elements are changed during the command’s execution, because there is no such element to click anymore. If one expects the scraped page to be continuously changed it is advised that a FOREACH_HREF command is used (2.4.2).
+It is important to take note that FOREACH_CLICK is not always a good choice for iterating over elements. FOREACH_CLICK can break if the selected elements are changed during the command's execution, because there is no such element to click anymore. If one expects the scraped page to be continuously changed it is advised that a FOREACH_HREF command is used (2.4.2).
 
 ### 2.4.2	FOREACH_HREF
 FOREACH_HREF gathers all the href attributes from elements with a given CSS selector and executes the underlying command block on the href link page. In contrast to FOREACH_CLICK (2.4.1), this command does not break if the selected elements are changed as only the href links are stored.
 FOREACH_HREF is used as follows:
 ```
-FOREACH_HREF ‘<css_selector>’ DO {
+FOREACH_HREF '<css_selector>' DO {
 	/* command block */
 }
 
-FOREACH_HREF ‘div.items-list > a’ DO {
+FOREACH_HREF 'div.items-list > a' DO {
 	/* command block */
 }
 ```
@@ -188,11 +188,11 @@ FOREACH_HREF has context control. It uses context duplication to start the href 
 ### 2.4.3	WHILE_CLICK
 WHILE_CLICK is used to iteratively click on elements with the given CSS selector and execute the underlying command block. As oppose to FOREACH_CLICK (2.4.1), WHILE_CLICK does not break if it cannot find an element – instead it stops executing. WHILE_CLICK is used as follows:
 ```
-WHILE_CLICK ‘<css_selector>’ DO {
+WHILE_CLICK '<css_selector>' DO {
 	/* command block */
 }
 
-WHILE_CLICK ‘a#next’ DO {
+WHILE_CLICK 'a#next' DO {
 	/* command block */
 }
 ```
@@ -208,23 +208,23 @@ DO…WHILE_CLICK is used as follows:
 ```
 DO {
 	/* command block */
-} WHILE_CLICK ‘<css_selector>’;
+} WHILE_CLICK '<css_selector>';
 
 DO {
 	/* command block */
-} WHILE_CLICK ‘a#next-page’;
+} WHILE_CLICK 'a#next-page';
 ```
 
 ![DO..WHILE_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/dowhile_click.png)
 
 ### 2.4.5	GOTO_SRC
-GOTO_SRC is used to visit a URL from an element’s SRC attribute and execute the underlying block of code. GOTO_SRC is used as follows:
+GOTO_SRC is used to visit a URL from an element's SRC attribute and execute the underlying block of code. GOTO_SRC is used as follows:
 ```
-GOTO_SRC ‘<css_selector>’ {
+GOTO_SRC '<css_selector>' {
 	/* command block */
 } 
 
-GOTO_SRC ‘a.special-link’ {
+GOTO_SRC 'a.special-link' {
 	/* command block */
 }
 ```
@@ -237,11 +237,11 @@ GOTO_SRC is best used for one-off operations that require the execution engine t
 ### 2.4.6	GOTO_CLICK
 GOTO_CLICK is used to click an element with a given CSS selector and execute the underlying block of code. GOTO_CLICK is used as follows:
 ```
-GOTO_CLICK ‘<css_selector>’ {
+GOTO_CLICK '<css_selector>' {
 	/* command block */
 } 
 
-GOTO_CLICK ‘a.special-link’ {
+GOTO_CLICK 'a.special-link' {
 	/* command block */
 }
 ```
