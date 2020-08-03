@@ -93,7 +93,7 @@ EXTRACT_TEXT ‘p#availability’ WITH REGEX r‘\d+’;
 ```
 ### 2.3.6	EXTRACT_SCRIPT (NOT IMPLEMENTED)
 
-###2.3.7	EXTRACT_TO_CSV
+### 2.3.7	EXTRACT_TO_CSV
 The EXTRACT_TO_CSV command is used to extract text from multiple elements with given CSS selectors and represent the text as a CSV n-tuple. The command accepts multiple CSS selectors separated by a comma. The command must specify at least one element CSS selector – in this case it is the equivalent of the EXTRACT_TEXT command.  The EXTRACT_TO_CSV command is used as follows:
 ```
 EXTRACT_TO_CSV ‘<selector1>’, ‘<selector2>’, ‘<selector3>’,…;
