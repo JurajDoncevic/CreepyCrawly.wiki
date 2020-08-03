@@ -1,1 +1,0 @@
-# CreepyCrawly design and architecture
