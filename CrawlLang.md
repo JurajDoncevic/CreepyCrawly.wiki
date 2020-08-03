@@ -167,7 +167,7 @@ FOREACH_HREF ‘div.items-list > a’ DO {
 }
 ```
 FOREACH_HREF has context control. It uses context duplication to start the href extraction and duplicates the context for each iteration of the command block.
-[FOREACH_href](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/foreach_href.png)
+![FOREACH_href](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/foreach_href.png)
  
 ### 2.4.3	WHILE_CLICK
 WHILE_CLICK is used to iteratively click on elements with the given CSS selector and execute the underlying command block. As oppose to FOREACH_CLICK (2.4.1), WHILE_CLICK does not break if it cannot find an element – instead it stops executing. WHILE_CLICK is used as follows:
@@ -183,7 +183,7 @@ WHILE_CLICK ‘a#next’ DO {
 WHILE_CLICK was designed to traverse paged website content. One can notice that such a task is more adequately performed by a do-while styled command (2.4.4), WHILE_CLICK is here to be used in special cases or as a replacement for FOREACH_CLICK.
 
 WHILE_CLICK has context control.
-[WHILE_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/while_click.png)
+![WHILE_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/while_click.png)
  
 ### 2.4.4	DO .. WHILE_CLICK
 DO…WHILE_CLICK is used to iteratively click on elements with the given CSS selector and execute the underlying command block at least once. DO…WHILE_CLICK is does not break if it cannot find an element to click – instead it stops executing.
@@ -197,7 +197,7 @@ DO {
 	/* command block */
 } WHILE_CLICK ‘a#next-page’;
 ```
-[DO..WHILE_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/dowhile_click.png)
+![DO..WHILE_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/dowhile_click.png)
 ### 2.4.5	GOTO_SRC
 GOTO_SRC is used to visit a URL from an element’s SRC attribute and execute the underlying block of code. GOTO_SRC is used as follows:
 ```
@@ -211,7 +211,7 @@ GOTO_SRC ‘a.special-link’ {
 ```
 GOTO_SRC has context control. It opens a new context on the SRC attribute URL and runs the command block in the new context. Upon finishing the command block, the new context is closed and the current context is set to the original context.
 
-[GOTO_SRC](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/goto_src.png)
+![GOTO_SRC](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/goto_src.png)
  
 GOTO_SRC is best used for one-off operations that require the execution engine to enter a different (convoluted context) but when the user also requires the original context to be saved.
 
@@ -227,4 +227,5 @@ GOTO_CLICK ‘a.special-link’ {
 }
 ```
 GOTO_CLICK has context control. It opens a duplicate context, clicks the selected element and runs the command block in the new context. Upon finishing the command block, the new context is closed and the current context is set to the original context.
-[GOTO_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/goto_click.png)
+
+![GOTO_CLICK](https://github.com/JurajDoncevic/CreepyCrawly/blob/master/Wiki/goto_click.png)
